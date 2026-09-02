@@ -25,6 +25,7 @@ require('sid.plugins.blink-compat')
 require('sid.plugins.copilot')
 require('sid.plugins.colorizer')
 require('sid.plugins.obsidian')
+require('sid.plugins.outline')
 
 -- UI helpers that can wait until startup settles.
 require('sid.plugins.which-key')
