@@ -70,7 +70,7 @@ return {
 			separator_style = 'default',
 			-- Default order plus our custom 'copilot' module just before 'cwd'.
 			-- order = { 'mode', 'file', 'git', '%=', 'lsp_msg', '%=', 'diagnostics', 'lsp', 'copilot', 'cwd', 'cursor' },
-			order = { 'mode', 'file', 'git', '%=', 'lsp_msg', '%=', 'diagnostics', 'copilot', 'cwd', 'filetype', 'cursor' },
+			order = { 'mode', 'file', 'git', '%=', 'lsp_msg', '%=', 'dap', 'diagnostics', 'copilot', 'cwd', 'filetype', 'cursor' },
 			modules = {
 				file = statusline_file,
 				filetype = function()
@@ -90,6 +90,16 @@ return {
 					end
 
 					return '%#St_pos_sep#' .. sep_l .. '%#St_pos_icon#' .. icon .. ' %#St_pos_text# ' .. ft .. ' '
+				end,
+				dap = function()
+					-- lua/sid/plugins/dap.lua flips this on while a launch/attach is in
+					-- flight and off once the adapter reports it's initialized.
+					local ok, dap_state = pcall(require, 'sid.dap_state')
+					if not ok or dap_state.status ~= 'starting' then
+						return ''
+					end
+
+					return '%#St_dap_starting#' .. dap_state.spinner() .. ' Starting Debug session '
 				end,
 				copilot = function()
 					-- Multi-state copilot indicator: disabled / unknown / warning / enabled.
