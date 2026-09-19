@@ -13,6 +13,11 @@ local load_gopher = pack.on_event('FileType', 'gopher', {
 			only_current_line = true,
 			show_parameter_hints = false,
 		},
+		-- dap-view (lua/sid/plugins/dap.lua) already opens on launch/attach;
+		-- nvim-dap-ui/nvim-dap-virtual-text aren't installed, so leave go.nvim's
+		-- own GUI/virtual-text handling off.
+		dap_debug_gui = false,
+		dap_debug_vt = false,
 	})
 end, {
 	pattern = { 'go', 'gomod' },
