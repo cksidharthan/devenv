@@ -51,6 +51,7 @@ local function configure_lsp()
 		'rust_analyzer',
 		'sqls',
 		'tailwindcss',
+		'templ',
 		'ts_ls',
 		'vue_ls',
 	}

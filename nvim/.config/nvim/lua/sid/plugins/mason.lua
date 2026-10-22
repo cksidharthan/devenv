@@ -38,6 +38,7 @@ local load_mason = pack.loader('mason', {
       'rust_analyzer',
       'jsonls',
       'regal',
+      'templ',
     },
     automatic_installation = true,
     automatic_enable = false,
