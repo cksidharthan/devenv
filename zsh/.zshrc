@@ -100,3 +100,5 @@ export PATH="$PATH:$HOME/.local/bin"
 if [ -f ~/.custom.sh ]; then
   source ~/.custom.sh
 fi
+
+alias ssh="kitten ssh"
